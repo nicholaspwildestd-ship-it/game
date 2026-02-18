@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Playful Login Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+    }
+    .login-box {
+      margin: 100px auto;
+      padding: 20px;
+      width: 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .shake {
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0px); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0px); }
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    .success {
+      color: green;
+      font-size: 18px;
+    }
+    .error {
+      color: red;
+      font-size: 16px;
+    }
+    #character {
+      display: none;
+      margin-top: 20px;
+      font-size: 50px;
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box" id="loginBox">
+    <h2>🎮 Game Login 🎮</h2>
+    
+    <label for="userid">User ID:</label><br>
+    <input type="text" id="userid" placeholder="Enter User ID"><br><br>
+    
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" placeholder="Enter Password"><br><br>
+    
+    <button onclick="checkLogin()">Login</button>
+    
+    <p id="result"></p>
+    <div id="character">🦊</div>
+    <p id="motivation"></p>
+  </div>
+
+  <script>
+    // Predefined ID and password
+    const correctId = "zootopia";
+    const correctPassword = "judyhopes";
+
+    function checkLogin() {
+      let enteredId = document.getElementById("userid").value;
+      let enteredPassword = document.getElementById("password").value;
+      let result = document.getElementById("result");
+      let loginBox = document.getElementById("loginBox");
+      let character = document.getElementById("character");
+      let motivation = document.getElementById("motivation");
+
+      if (enteredId === correctId && enteredPassword === correctPassword) {
+        result.innerHTML = "✅ Login successful! Welcome Hero 🎉";
+        result.className = "success";
+        loginBox.style.background = "#d4edda"; // greenish background
+        character.style.display = "block"; // show character
+        motivation.innerHTML = "🦊 Fox says: 'You’re ready! Let’s play and conquer the game!' 🚀";
+      } else {
+        result.innerHTML = "❌ Incorrect ID or Password! Try again...";
+        result.className = "error";
+        loginBox.classList.add("shake");
+        setTimeout(() => loginBox.classList.remove("shake"), 300);
+        loginBox.style.background = "#f8d7da"; // reddish background
+        character.style.display = "none"; // hide character
+        motivation.innerHTML = "";
+      }
+    }
+  </script>
+</body>
+</html>
